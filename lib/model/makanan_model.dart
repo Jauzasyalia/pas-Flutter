@@ -1,7 +1,7 @@
 class MakananModel {
   final String namaMakanan;
-  final String hargamakanan; // contoh: "Rp 15.000"
-  final String gambar; // URL gambar atau path asset
+  final String hargamakanan; 
+  final String gambar; 
   final String desc;
   final double rating;
   final String review;
@@ -15,7 +15,7 @@ class MakananModel {
     required this.review,
   });
 
-  /// Harga dalam angka, diambil dari teks "Rp 15.000" -> 15000
+  // Harga dalam angka, diambil dari teks "Rp 15.000" -> 15000
   int get hargaAngka =>
       int.tryParse(hargamakanan.replaceAll(RegExp(r'[^0-9]'), '')) ?? 0;
 }

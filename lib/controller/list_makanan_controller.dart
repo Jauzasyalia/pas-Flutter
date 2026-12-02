@@ -3,6 +3,62 @@ import 'package:pas/model/makanan_model.dart';
 
 class ListmakananController extends GetxController {
   RxList<MakananModel> listMakanan = <MakananModel>[
+
+    MakananModel(
+      namaMakanan: 'Nasi Goreng Spesial',
+      hargamakanan: 'Rp 23.000',
+      gambar:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFMAzIr_-_PqmQJ81wFaxi4ypFK5x36roung5Mq3yl5Q&s',
+      desc:
+          'Nasi goreng bumbu rempah dengan telur mata sapi, ayam suwir, dan kerupuk.',
+      rating: 4.8,
+      review: 'Bumbunya meresap dan porsinya pas!',
+    ),
+
+    MakananModel(
+      namaMakanan: 'Ayam Bakar Madu',
+      hargamakanan: 'Rp 25.000',
+      gambar:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKVlHAFIgTNsK4mZRY7fuvhy5gox79dGBmVKY_NoZliQ&s=10',
+      desc:
+          'Ayam bakar olesan madu murni lengkap dengan sambal terasi dan lalapan.',
+      rating: 4.7,
+      review: 'Manis madunya pas, sambal terasinya mantap.',
+    ),
+
+    MakananModel(
+      namaMakanan: 'Mie Ayam Bakso',
+      hargamakanan: 'Rp 18.000',
+      gambar:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRA53digFRyKKS7W7RzpvkZ3AW5Okaeu7JoJPJh9H0P1g&s=10',
+      desc:
+          'Mie kenyal dengan topping ayam kecap, sawi hijau, dan 2 butir bakso sapi.',
+      rating: 4.7,
+      review: 'Mienya kenyal, baksonya besar dan gurih.',
+    ),
+
+    MakananModel(
+      namaMakanan: 'Es Teh Manis Jumbo',
+      hargamakanan: 'Rp 7.000',
+      gambar:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1cajfdVmpA3z7RODWi5iQJqQMSBDNiHCIv44qTGRvJA&s=10',
+      desc:
+          'Minuman teh melati segar dengan gula asli dan es batu kristal.',
+      rating: 4.5,
+      review: 'Segar banget, porsinya jumbo!',
+    ),
+
+    MakananModel(
+      namaMakanan: 'Es Jeruk Manis',
+      hargamakanan: 'Rp 10.000',
+      gambar:
+          'https://ayo-ma.com/wp-content/uploads/2022/09/es-jeruk-siam.jpg',
+      desc:
+          'Perasan jeruk segar dengan gula asli dan es batu, rasanya manis dan menyegarkan.',
+      rating: 4.7,
+      review: 'Jeruknya asli, seger banget diminum siang hari!',
+    ),
+
     MakananModel(
       namaMakanan: 'Soto Ayam',
       hargamakanan: 'Rp 15.000',
@@ -11,6 +67,7 @@ class ListmakananController extends GetxController {
       rating: 4.8,
       review: 'Kuahnya berkaldu banget, porsinya pas dan mengenyangkan!',
     ),
+
     MakananModel(
       namaMakanan: 'Sate Ayam',
       hargamakanan: 'Rp 14.000',
@@ -19,6 +76,7 @@ class ListmakananController extends GetxController {
       rating: 4.6,
       review: 'Bumbu kacangnya melimpah, dagingnya tebal!',
     ),
+
     MakananModel(
       namaMakanan: 'Lentog',
       hargamakanan: 'Rp 11.000',
@@ -27,6 +85,7 @@ class ListmakananController extends GetxController {
       rating: 4.9,
       review: 'Rasanya otentik banget khas Kudus!',
     ),
+
     MakananModel(
       namaMakanan: 'Ayam Bakar',
       hargamakanan: 'Rp 20.000',
@@ -35,6 +94,7 @@ class ListmakananController extends GetxController {
       rating: 4.7,
       review: 'Ayamnya beneran meresap sampai ke tulang.',
     ),
+    
     MakananModel(
       namaMakanan: 'Kwettiau Goreng Seafood',
       hargamakanan: 'Rp 25.000',
@@ -43,5 +103,6 @@ class ListmakananController extends GetxController {
       rating: 4.7,
       review: 'Seafoodnya fresh dan bumbunya mantap.',
     ),
+
   ].obs; // fungsi buat geser sama ngasih tau ui klo ada yg di hps
 }

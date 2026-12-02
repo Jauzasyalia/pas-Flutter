@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 
-const String kNama = 'Jauza';
+const String kNama = 'Jauza Syalia';
 const String kKelas = 'XI PPLG 1 / No. Absen 15';
-const String kBio = 
-    'Siswi PPLG ';
+const String kBio = 'Saya siswi 11 PPLG 1';
 
 const Color kOrange = Color(0xFFE8590C);
 
@@ -31,8 +30,7 @@ class ProfilePage extends StatelessWidget {
                   child: CircleAvatar(
                     radius: 52,
                     backgroundColor: Color(0xFFFFE0CC),
-                    // ganti dengan foto: backgroundImage: AssetImage('assets/profile.png')
-                    child: Icon(Icons.person, size: 64, color: kOrange),
+                    backgroundImage: AssetImage('assets/profile.png'),
                   ),
                 ),
                 SizedBox(height: 14),

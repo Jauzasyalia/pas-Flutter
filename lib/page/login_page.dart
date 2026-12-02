@@ -98,7 +98,7 @@ class LoginPage extends StatelessWidget {
             ),
             const SizedBox(height: 20),
 
-            // tombol login, loading saat hit Api
+            // tombol login, 
             Obx(
               () => controller.isLoading.value
                   ? const Center(child: CircularProgressIndicator())

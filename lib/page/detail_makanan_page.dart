@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:pas/components/ikon_keranjang.dart';
+import 'package:pas/controller/transaksi_controller.dart';
 import 'package:pas/model/makanan_model.dart';
 import 'package:pas/routes.dart';
 
@@ -8,12 +10,15 @@ class DetailMakananPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     // Menerima data makanan yang dikirim lewat Get.to()
     final MakananModel makanan = Get.arguments;
+    final keranjang = Get.find<TransaksiController>();
 
     return Scaffold(
       appBar: AppBar(
         title: Text(makanan.namaMakanan),
+        actions: const [IkonKeranjang()],
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -61,7 +66,7 @@ class DetailMakananPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
 
-                  // Rating Star
+                  // Rating 
                   Row(
                     children: [
                       const Icon(Icons.star, color: Colors.amber, size: 22),
@@ -77,7 +82,7 @@ class DetailMakananPage extends StatelessWidget {
                   ),
                   const Divider(height: 24),
 
-                  // Deskripsi (Info Makanan)
+                  // Deskripsi 
                   const Text(
                     "Deskripsi Makanan",
                     style: TextStyle(
@@ -118,12 +123,34 @@ class DetailMakananPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 20),
 
-                  // tombol ke halaman transaksi
+                  // tombol tambah ke keranjang 
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed: () {
+                        keranjang.tambahKeKeranjang(makanan);
+                        Get.snackbar(
+                          "Berhasil",
+                          "${makanan.namaMakanan} ditambahkan ke keranjang",
+                          snackPosition: SnackPosition.BOTTOM,
+                        );
+                      },
+                      icon: const Icon(Icons.add_shopping_cart),
+                      label: const Text("Tambah ke Keranjang"),
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+
+                  // tombol beli langsung: masuk keranjang lalu buka keranjang
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton.icon(
                       onPressed: () {
-                        Get.toNamed(Routes.transaksi, arguments: makanan);
+                        keranjang.tambahKeKeranjang(makanan);
+                        Get.toNamed(Routes.transaksi);
                       },
                       icon: const Icon(Icons.shopping_cart),
                       label: const Text("Beli Sekarang"),

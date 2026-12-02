@@ -1,3 +1,4 @@
+import 'package:pas/components/ikon_keranjang.dart';
 import 'package:pas/controller/list_makanan_controller.dart';
 import 'package:pas/routes.dart';
 import 'package:flutter/material.dart';
@@ -11,7 +12,10 @@ class ListMakananPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("List Makanan")),
+      appBar: AppBar(
+        title: const Text("List Makanan"),
+        actions: const [IkonKeranjang()],
+      ),
       body: Container(
         margin: const EdgeInsets.all(10),
         child: Obx(

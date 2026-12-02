@@ -1,6 +1,3 @@
-// To parse this JSON data, do
-//
-//     final premierLeagueModel = premierLeagueModelFromJson(jsonString);
 
 import 'dart:convert';
 

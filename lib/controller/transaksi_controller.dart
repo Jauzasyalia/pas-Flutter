@@ -1,27 +1,54 @@
 import 'package:get/get.dart';
+import 'package:pas/model/keranjang_item.dart';
 import 'package:pas/model/makanan_model.dart';
 
 class TransaksiController extends GetxController {
-  final MakananModel makanan = Get.arguments as MakananModel;
+  static const double tarifPpn = 0.05; 
+  static const double tarifDiskon = 0.20; 
 
-  var jumlah = 1.obs;
+  final items = <KeranjangItem>[].obs;
 
-  void tambah() {
-    jumlah.value++;
-  }
-
-  void kurang() {
-    if (jumlah.value > 1) {
-      jumlah.value--;
+  void tambahKeKeranjang(MakananModel makanan) {
+    final index = items.indexWhere(
+      (item) => item.makanan.namaMakanan == makanan.namaMakanan,
+    );
+    if (index >= 0) {
+      items[index].jumlah.value++;
+    } else {
+      items.add(KeranjangItem(makanan: makanan));
     }
   }
 
-  // Subtotal = harga x jumlah
-  int get subtotal => makanan.hargaAngka * jumlah.value;
+  void tambah(KeranjangItem item) {
+    item.jumlah.value++;
+  }
 
-  // PPN 5% = subtotal x 0.05
-  double get ppn => subtotal * 0.05;
+  void kurang(KeranjangItem item) {
+    if (item.jumlah.value > 1) {
+      item.jumlah.value--;
+    }
+  }
 
-  // Total = subtotal + PPN
-  double get total => subtotal + ppn;
+  void hapus(KeranjangItem item) {
+    items.remove(item);
+  }
+
+  void kosongkan() {
+    items.clear();
+  }
+  
+  int get jumlahBarang =>
+      items.fold(0, (total, item) => total + item.jumlah.value);
+
+  // Subtotal = total semua 
+  int get subtotal =>
+      items.fold(0, (total, item) => total + item.totalHarga);
+
+  double get diskon => subtotal * tarifDiskon;
+
+  double get setelahDiskon => subtotal - diskon;
+
+  double get ppn => subtotal * tarifPpn;
+
+  double get total => setelahDiskon + ppn;
 }
